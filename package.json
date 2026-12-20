@@ -1,0 +1,20 @@
+{
+  "name": "wb-trae-media-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server exposing the built-in image / video generation of WorkBuddy and Trae CN through the accounts already signed in on this machine.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "bin": {
+    "wb-trae-media-mcp": "src/server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --no-warnings tools/mock-test.mjs tools/fixtures/wb-capabilities.json",
+    "smoke": "node --no-warnings tools/mcp-smoke.mjs --free"
+  },
+  "license": "UNLICENSED"
+}

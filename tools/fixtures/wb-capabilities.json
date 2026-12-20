@@ -1,0 +1,2253 @@
+{
+ "code": 0,
+ "msg": "OK",
+ "requestId": "mock-request-id",
+ "data": {
+  "capabilities": [
+   {
+    "key": "image.generate",
+    "title": "生图",
+    "content_type": "image",
+    "requires_model": true,
+    "billing": "modelhub",
+    "params_schema": {
+     "type": "object",
+     "required": [
+      "prompt"
+     ],
+     "properties": {
+      "prompt": {
+       "type": "string"
+      },
+      "references": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "file_key": {
+          "type": "string"
+         },
+         "artifact": {
+          "type": "object",
+          "properties": {
+           "task_id": {
+            "type": "string"
+           },
+           "index": {
+            "type": "integer",
+            "minimum": 0
+           }
+          },
+          "required": [
+           "task_id",
+           "index"
+          ]
+         }
+        }
+       }
+      },
+      "size": {
+       "type": "string",
+       "description": "WxH; exclusive with resolution/aspect_ratio"
+      },
+      "resolution": {
+       "type": "string"
+      },
+      "aspect_ratio": {
+       "type": "string"
+      },
+      "n": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "output_format": {
+       "type": "string"
+      },
+      "background": {
+       "type": "string"
+      },
+      "quality": {
+       "type": "string"
+      },
+      "footnote": {
+       "type": "string",
+       "description": "visible watermark switch; omitted keeps it on; false, 0, off or no turns it off"
+      }
+     }
+    },
+    "default_model": "hy-image-3.5",
+    "models": [
+     {
+      "model_id": "hy-image-3.5",
+      "label": "Hy Image3.5",
+      "description": "HY Image 3.5 正式版，支持 2K 同步文生图与 1～5 张参考图编辑。Workbuddy 生成透明背景图能力即将上线",
+      "content_type": "image",
+      "capability_keys": [
+       "image.generate"
+      ],
+      "capabilities": {
+       "allowedResolutions": [
+        "2K"
+       ],
+       "aspectRatioSizes": {
+        "1:1": {
+         "2K": "2048x2048"
+        },
+        "1:4": {
+         "2K": "1024x4096"
+        },
+        "1:8": {
+         "2K": "704x5632"
+        },
+        "2:3": {
+         "2K": "1664x2496"
+        },
+        "3:2": {
+         "2K": "2496x1664"
+        },
+        "3:4": {
+         "2K": "1728x2368"
+        },
+        "4:1": {
+         "2K": "4096x1024"
+        },
+        "4:3": {
+         "2K": "2368x1728"
+        },
+        "4:5": {
+         "2K": "1824x2272"
+        },
+        "5:4": {
+         "2K": "2272x1824"
+        },
+        "8:1": {
+         "2K": "5632x704"
+        },
+        "16:9": {
+         "2K": "2688x1536"
+        },
+        "21:9": {
+         "2K": "3104x1344"
+        },
+        "9:16": {
+         "2K": "1536x2688"
+        }
+       },
+       "aspectRatios": [
+        "1:1",
+        "4:5",
+        "3:4",
+        "2:3",
+        "9:16",
+        "1:4",
+        "1:8",
+        "5:4",
+        "4:3",
+        "3:2",
+        "16:9",
+        "21:9",
+        "4:1",
+        "8:1"
+       ],
+       "convertExtraParametersToSize": true,
+       "defaultAspectRatio": "1:1",
+       "defaultResolution": "2K",
+       "displayName": "Hy Image3.5",
+       "estimatedDurationSeconds": 15,
+       "maxReferenceImages": 5,
+       "referenceImagePreprocess": {
+        "maxSizeBytes": 20971520
+       },
+       "referenceImagesRange": {
+        "max": 5,
+        "min": 1
+       },
+       "requireSizeForAspectRatio": true,
+       "sizeConstraint": {
+        "type": "complex",
+        "maxEdge": 8192,
+        "maxPixels": 4194304,
+        "minPixels": 3686400,
+        "pixelMultiple": 1
+       },
+       "supportedTools": [
+        "text_to_image",
+        "edit_image"
+       ],
+       "supportsAsyncSubmit": false,
+       "supportsReferenceImages": true,
+       "supportsStreaming": false,
+       "supportsWatermark": false,
+       "watermarkFootnoteValues": {
+        "enable": "",
+        "disable": ""
+       }
+      },
+      "locales": {
+       "en-US": {
+        "tags": [
+         "Image Generation",
+         "Image Editing",
+         "Synchronous Generation"
+        ],
+        "label": "Hy Image3.5",
+        "description": "HY Image 3.5 official release supporting 2K synchronous text-to-image and 1–5 reference image editing. Transparent background image generation in Workbuddy is coming soon."
+       },
+       "es-ES": {
+        "tags": [
+         "Generación de imágenes",
+         "Edición de imágenes",
+         "Generación síncrona"
+        ],
+        "label": "Hy Image3.5",
+        "description": "Versión oficial de HY Image 3.5 con generación síncrona de texto a imagen 2K y edición con 1 a 5 imágenes de referencia. La generación de imágenes con fondo transparente en Workbuddy estará disponible próximamente."
+       },
+       "ja-JP": {
+        "tags": [
+         "画像生成",
+         "画像編集",
+         "同期生成"
+        ],
+        "label": "Hy Image3.5",
+        "description": "2K 同期テキストから画像生成および 1〜5 枚の参照画像編集に対応した HY Image 3.5 正式版。Workbuddy の透過背景画像生成機能は近日公開予定です。"
+       },
+       "ko-KR": {
+        "tags": [
+         "이미지 생성",
+         "이미지 편집",
+         "동기 생성"
+        ],
+        "label": "Hy Image3.5",
+        "description": "2K 동기식 텍스트-이미지 생성과 1~5장 참조 이미지 편집을 지원하는 HY Image 3.5 정식 버전. Workbuddy 투명 배경 이미지 생성 기능이 곧 출시될 예정입니다."
+       },
+       "zh-CN": {
+        "tags": [
+         "图像生成",
+         "图片编辑",
+         "同步生成"
+        ],
+        "label": "Hy Image3.5",
+        "description": "HY Image 3.5 正式版，支持 2K 同步文生图与 1～5 张参考图编辑。Workbuddy 生成透明背景图能力即将上线"
+       }
+      },
+      "default": true,
+      "busy": {
+       "level": "idle",
+       "in_flight": 74,
+       "estimated_wait_ms": 20263
+      }
+     },
+     {
+      "model_id": "hy-image-3.5-preview",
+      "label": "Hy Image3.5 preview",
+      "description": "支持文生图与图片编辑，兼顾速度与质量。",
+      "content_type": "image",
+      "capability_keys": [
+       "image.generate"
+      ],
+      "capabilities": {
+       "allowedResolutions": [
+        "1K",
+        "1.5K",
+        "2K"
+       ],
+       "aspectRatioSizes": {
+        "1:1": {
+         "1K": "1024x1024",
+         "2K": "2048x2048",
+         "1.5K": "1536x1536"
+        },
+        "1:4": {
+         "1K": "512x2048",
+         "2K": "1024x4096",
+         "1.5K": "768x3072"
+        },
+        "1:8": {
+         "1K": "352x2816",
+         "2K": "704x5632",
+         "1.5K": "528x4224"
+        },
+        "2:3": {
+         "1K": "832x1248",
+         "2K": "1664x2496",
+         "1.5K": "1248x1872"
+        },
+        "3:2": {
+         "1K": "1248x832",
+         "2K": "2496x1664",
+         "1.5K": "1872x1248"
+        },
+        "3:4": {
+         "1K": "864x1184",
+         "2K": "1728x2368",
+         "1.5K": "1296x1776"
+        },
+        "4:1": {
+         "1K": "2048x512",
+         "2K": "4096x1024",
+         "1.5K": "3072x768"
+        },
+        "4:3": {
+         "1K": "1184x864",
+         "2K": "2368x1728",
+         "1.5K": "1776x1296"
+        },
+        "4:5": {
+         "1K": "928x1152",
+         "2K": "1824x2272",
+         "1.5K": "1392x1728"
+        },
+        "5:4": {
+         "1K": "1152x928",
+         "2K": "2272x1824",
+         "1.5K": "1728x1392"
+        },
+        "8:1": {
+         "1K": "2816x352",
+         "2K": "5632x704",
+         "1.5K": "4224x528"
+        },
+        "16:9": {
+         "1K": "1344x768",
+         "2K": "2688x1536",
+         "1.5K": "2016x1152"
+        },
+        "21:9": {
+         "1K": "1568x672",
+         "2K": "3104x1344",
+         "1.5K": "2352x1008"
+        },
+        "9:16": {
+         "1K": "768x1344",
+         "2K": "1536x2688",
+         "1.5K": "1152x2016"
+        }
+       },
+       "aspectRatios": [
+        "1:1",
+        "2:3",
+        "3:2",
+        "3:4",
+        "4:3",
+        "9:16",
+        "16:9",
+        "21:9",
+        "8:1",
+        "5:4",
+        "4:5",
+        "4:1",
+        "1:8",
+        "1:4"
+       ],
+       "convertExtraParametersToSize": true,
+       "defaultAspectRatio": "1:1",
+       "defaultResolution": "1.5K",
+       "maxReferenceImages": 10,
+       "referenceImagesRange": {
+        "max": 10,
+        "min": 1
+       },
+       "requireSizeForAspectRatio": true,
+       "supportedTools": [
+        "text_to_image",
+        "edit_image"
+       ],
+       "supportsAsyncSubmit": false,
+       "supportsReferenceImages": true,
+       "supportsWatermark": true,
+       "watermarkFootnoteValues": {
+        "enable": "",
+        "disable": "0"
+       }
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model-hunyuan",
+        "tags": [
+         "Image Generation",
+         "Image Editing",
+         "Synchronous Generation"
+        ],
+        "label": "Hy Image3.5 preview",
+        "description": "Supports text-to-image and image editing while balancing speed and quality."
+       },
+       "es-ES": {
+        "icon": "model-hunyuan",
+        "tags": [
+         "Generación de imágenes",
+         "Edición de imágenes",
+         "Generación síncrona"
+        ],
+        "label": "Hy Image3.5 preview",
+        "description": "Admite la generación de imágenes a partir de texto y la edición de imágenes, con un equilibrio entre velocidad y calidad."
+       },
+       "ja-JP": {
+        "icon": "model-hunyuan",
+        "tags": [
+         "画像生成",
+         "画像編集",
+         "同期生成"
+        ],
+        "label": "Hy Image3.5 preview",
+        "description": "テキストからの画像生成と画像編集に対応し、速度と品質を両立します。"
+       },
+       "ko-KR": {
+        "icon": "model-hunyuan",
+        "tags": [
+         "이미지 생성",
+         "이미지 편집",
+         "동기 생성"
+        ],
+        "label": "Hy Image3.5 preview",
+        "description": "텍스트-이미지 생성과 이미지 편집을 지원하며 속도와 품질의 균형을 제공합니다."
+       },
+       "zh-CN": {
+        "icon": "model-hunyuan",
+        "tags": [
+         "图像生成",
+         "图片编辑",
+         "同步生成"
+        ],
+        "label": "Hy Image3.5 preview",
+        "description": "支持文生图与图片编辑，兼顾速度与质量。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "unknown",
+       "in_flight": 5,
+       "estimated_wait_ms": 0
+      }
+     },
+     {
+      "model_id": "minimax-image-h3",
+      "label": "MiniMax H3 Image",
+      "description": "MiniMax 标准版图像模型，支持文生图与多图参考编辑。",
+      "content_type": "image",
+      "capability_keys": [
+       "image.generate"
+      ],
+      "capabilities": {
+       "allowedResolutions": [
+        "1K",
+        "2K",
+        "4K"
+       ],
+       "aspectRatios": [
+        "1:1",
+        "3:2",
+        "2:3",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "16:9",
+        "9:16",
+        "21:9"
+       ],
+       "defaultAspectRatio": "1:1",
+       "defaultResolution": "2K",
+       "displayName": "MiniMax H3 Image",
+       "maxReferenceImages": 16,
+       "referenceImagesRange": {
+        "max": 16,
+        "min": 1
+       },
+       "supportedTools": [
+        "text_to_image",
+        "edit_image"
+       ],
+       "supportsAsyncSubmit": false,
+       "supportsReferenceImages": true,
+       "supportsStreaming": false,
+       "supportsWatermark": false,
+       "watermarkFootnoteValues": {
+        "disable": "no"
+       }
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model",
+        "tags": [
+         "Image Generation",
+         "Multi-image Reference"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image",
+        "description": "MiniMax standard image model with text-to-image and multi-image reference editing."
+       },
+       "es-ES": {
+        "icon": "model",
+        "tags": [
+         "Generación de imágenes",
+         "Referencias múltiples"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image",
+        "description": "Modelo de imagen estándar de MiniMax con generación a partir de texto y edición con múltiples imágenes de referencia."
+       },
+       "ja-JP": {
+        "icon": "model",
+        "tags": [
+         "画像生成",
+         "複数画像参照"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image",
+        "description": "MiniMax の標準画像モデル。テキストからの画像生成と複数画像を参照した編集に対応します。"
+       },
+       "ko-KR": {
+        "icon": "model",
+        "tags": [
+         "이미지 생성",
+         "다중 이미지 참조"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image",
+        "description": "MiniMax 표준 이미지 모델. 텍스트-이미지 생성과 다중 이미지 참조 편집을 지원합니다."
+       },
+       "zh-CN": {
+        "icon": "model",
+        "tags": [
+         "图像生成",
+         "多图参考"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image",
+        "description": "MiniMax 标准版图像模型，支持文生图与多图参考编辑。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "idle",
+       "in_flight": 2,
+       "estimated_wait_ms": 19452
+      }
+     },
+     {
+      "model_id": "minimax-image-h3-highspeed",
+      "label": "MiniMax H3 Image Highspeed",
+      "description": "MiniMax 高速版图像模型，生成更快，支持文生图与多图参考编辑。",
+      "content_type": "image",
+      "capability_keys": [
+       "image.generate"
+      ],
+      "capabilities": {
+       "allowedResolutions": [
+        "1K",
+        "2K",
+        "4K"
+       ],
+       "aspectRatios": [
+        "1:1",
+        "3:2",
+        "2:3",
+        "3:4",
+        "4:3",
+        "4:5",
+        "5:4",
+        "16:9",
+        "9:16",
+        "21:9"
+       ],
+       "defaultAspectRatio": "1:1",
+       "defaultResolution": "2K",
+       "displayName": "MiniMax H3 Image Highspeed",
+       "maxReferenceImages": 16,
+       "referenceImagesRange": {
+        "max": 16,
+        "min": 1
+       },
+       "supportedTools": [
+        "text_to_image",
+        "edit_image"
+       ],
+       "supportsAsyncSubmit": false,
+       "supportsReferenceImages": true,
+       "supportsStreaming": false,
+       "supportsWatermark": false,
+       "watermarkFootnoteValues": {
+        "disable": "no"
+       }
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model",
+        "tags": [
+         "Image Generation",
+         "Multi-image Reference",
+         "Fast"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image Highspeed",
+        "description": "MiniMax high-speed image model with faster generation, text-to-image, and multi-image reference editing."
+       },
+       "es-ES": {
+        "icon": "model",
+        "tags": [
+         "Generación de imágenes",
+         "Referencias múltiples"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image Highspeed",
+        "description": "Modelo de imagen de alta velocidad de MiniMax con generación más rápida y edición con múltiples imágenes de referencia."
+       },
+       "ja-JP": {
+        "icon": "model",
+        "tags": [
+         "画像生成",
+         "複数画像参照"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image Highspeed",
+        "description": "MiniMax の高速画像モデル。より高速に生成し、テキストからの画像生成と複数画像を参照した編集に対応します。"
+       },
+       "ko-KR": {
+        "icon": "model",
+        "tags": [
+         "이미지 생성",
+         "다중 이미지 참조"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image Highspeed",
+        "description": "MiniMax 고속 이미지 모델. 더 빠른 생성과 텍스트-이미지 및 다중 이미지 참조 편집을 지원합니다."
+       },
+       "zh-CN": {
+        "icon": "model",
+        "tags": [
+         "图像生成",
+         "多图参考",
+         "高速"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Image Highspeed",
+        "description": "MiniMax 高速版图像模型，生成更快，支持文生图与多图参考编辑。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "idle",
+       "in_flight": 0,
+       "estimated_wait_ms": 12031
+      }
+     },
+     {
+      "model_id": "kling-image-v4",
+      "label": "Kling Image 4.0",
+      "description": "支持文生图与参考图生图。",
+      "content_type": "image",
+      "capability_keys": [
+       "image.generate"
+      ],
+      "capabilities": {
+       "allowedResolutions": [
+        "2K",
+        "4K",
+        "8K"
+       ],
+       "aspectRatios": [
+        "1:1",
+        "16:9",
+        "9:16",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3",
+        "21:9"
+       ],
+       "defaultAspectRatio": "16:9",
+       "defaultResolution": "2K",
+       "displayName": "Kling Image 4.0",
+       "inputFileFormats": {
+        "referenceImage": [
+         "jpg",
+         "jpeg",
+         "png"
+        ]
+       },
+       "maxN": 1,
+       "maxReferenceImages": 10,
+       "referenceImagePreprocess": {
+        "minWidth": 300,
+        "strategy": "reject",
+        "minHeight": 300,
+        "maxSizeBytes": 31457280,
+        "aspectRatioRange": {
+         "max": 2.5,
+         "min": 0.4
+        }
+       },
+       "referenceImagesRange": {
+        "max": 10,
+        "min": 1
+       },
+       "supportedTools": [
+        "text_to_image",
+        "edit_image"
+       ],
+       "supportsAsyncSubmit": true,
+       "supportsReferenceImages": true,
+       "supportsStreaming": false,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model-kling",
+        "tags": [
+         "Image Generation",
+         "Multi-image Reference",
+         "High Resolution"
+        ],
+        "badge": "new",
+        "label": "Kling Image 4.0",
+        "description": "Supports text-to-image and reference-image generation."
+       },
+       "es-ES": {
+        "icon": "model-kling",
+        "tags": [
+         "Generación de imágenes",
+         "Referencias múltiples",
+         "Alta resolución"
+        ],
+        "badge": "new",
+        "label": "Kling Image 4.0",
+        "description": "Admite generación de imágenes a partir de texto o de imágenes de referencia."
+       },
+       "ja-JP": {
+        "icon": "model-kling",
+        "tags": [
+         "画像生成",
+         "複数画像参照",
+         "高解像度"
+        ],
+        "badge": "new",
+        "label": "Kling Image 4.0",
+        "description": "テキストまたは参照画像からの画像生成に対応します。"
+       },
+       "ko-KR": {
+        "icon": "model-kling",
+        "tags": [
+         "이미지 생성",
+         "다중 이미지 참조",
+         "고해상도"
+        ],
+        "badge": "new",
+        "label": "Kling Image 4.0",
+        "description": "텍스트 및 참조 이미지 기반 이미지 생성을 지원합니다."
+       },
+       "zh-CN": {
+        "icon": "model-kling",
+        "tags": [
+         "图像生成",
+         "多图参考",
+         "高清输出"
+        ],
+        "badge": "new",
+        "label": "Kling Image 4.0",
+        "description": "支持文生图与参考图生图。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "idle",
+       "in_flight": 8,
+       "estimated_wait_ms": 785965
+      }
+     }
+    ]
+   },
+   {
+    "key": "image.merge_layers",
+    "title": "合并图层",
+    "content_type": "image",
+    "requires_model": false,
+    "billing": "free",
+    "params_schema": {
+     "type": "object",
+     "required": [
+      "width",
+      "height",
+      "layers"
+     ],
+     "properties": {
+      "width": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 8192
+      },
+      "height": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 8192
+      },
+      "background": {
+       "type": "string"
+      },
+      "layers": {
+       "type": "array",
+       "maxItems": 32,
+       "items": {
+        "type": "object",
+        "required": [
+         "media",
+         "bbox"
+        ],
+        "properties": {
+         "media": {
+          "type": "object",
+          "properties": {
+           "file_key": {
+            "type": "string"
+           },
+           "artifact": {
+            "type": "object",
+            "properties": {
+             "task_id": {
+              "type": "string"
+             },
+             "index": {
+              "type": "integer",
+              "minimum": 0
+             }
+            },
+            "required": [
+             "task_id",
+             "index"
+            ]
+           }
+          }
+         },
+         "bbox": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "minItems": 4,
+          "maxItems": 4
+         },
+         "z_index": {
+          "type": "integer"
+         },
+         "rotation": {
+          "type": "number"
+         },
+         "flip_h": {
+          "type": "boolean"
+         },
+         "flip_v": {
+          "type": "boolean"
+         },
+         "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   {
+    "key": "video.enhance",
+    "title": "视频超分",
+    "content_type": "video",
+    "requires_model": false,
+    "billing": "modelhub",
+    "params_schema": {
+     "type": "object",
+     "required": [
+      "video",
+      "resolution"
+     ],
+     "properties": {
+      "video": {
+       "type": "object",
+       "properties": {
+        "file_key": {
+         "type": "string"
+        },
+        "artifact": {
+         "type": "object",
+         "properties": {
+          "task_id": {
+           "type": "string"
+          },
+          "index": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "task_id",
+          "index"
+         ]
+        }
+       }
+      },
+      "resolution": {
+       "type": "string",
+       "enum": [
+        "1080p",
+        "2k",
+        "4k",
+        "original"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "key": "video.generate",
+    "title": "生视频",
+    "content_type": "video",
+    "requires_model": true,
+    "billing": "modelhub",
+    "params_schema": {
+     "type": "object",
+     "properties": {
+      "type": {
+       "type": "string",
+       "enum": [
+        "text",
+        "frames",
+        "reference"
+       ]
+      },
+      "prompt": {
+       "type": "string"
+      },
+      "first_frame": {
+       "type": "object",
+       "properties": {
+        "file_key": {
+         "type": "string"
+        },
+        "artifact": {
+         "type": "object",
+         "properties": {
+          "task_id": {
+           "type": "string"
+          },
+          "index": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "task_id",
+          "index"
+         ]
+        }
+       }
+      },
+      "last_frame": {
+       "type": "object",
+       "properties": {
+        "file_key": {
+         "type": "string"
+        },
+        "artifact": {
+         "type": "object",
+         "properties": {
+          "task_id": {
+           "type": "string"
+          },
+          "index": {
+           "type": "integer",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "task_id",
+          "index"
+         ]
+        }
+       }
+      },
+      "reference_images": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "file_key": {
+          "type": "string"
+         },
+         "artifact": {
+          "type": "object",
+          "properties": {
+           "task_id": {
+            "type": "string"
+           },
+           "index": {
+            "type": "integer",
+            "minimum": 0
+           }
+          },
+          "required": [
+           "task_id",
+           "index"
+          ]
+         }
+        }
+       }
+      },
+      "reference_videos": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "file_key": {
+          "type": "string"
+         },
+         "artifact": {
+          "type": "object",
+          "properties": {
+           "task_id": {
+            "type": "string"
+           },
+           "index": {
+            "type": "integer",
+            "minimum": 0
+           }
+          },
+          "required": [
+           "task_id",
+           "index"
+          ]
+         }
+        }
+       }
+      },
+      "reference_audios": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "file_key": {
+          "type": "string"
+         },
+         "artifact": {
+          "type": "object",
+          "properties": {
+           "task_id": {
+            "type": "string"
+           },
+           "index": {
+            "type": "integer",
+            "minimum": 0
+           }
+          },
+          "required": [
+           "task_id",
+           "index"
+          ]
+         }
+        }
+       }
+      },
+      "seconds": {
+       "type": "integer"
+      },
+      "resolution": {
+       "type": "string"
+      },
+      "aspect_ratio": {
+       "type": "string"
+      },
+      "audio": {
+       "type": "boolean"
+      },
+      "watermark": {
+       "type": "boolean"
+      }
+     }
+    },
+    "default_model": "minimax-h3",
+    "models": [
+     {
+      "model_id": "minimax-h3",
+      "label": "MiniMax H3",
+      "description": "开源全模态视频生成模型，支持文/图/视频/音频多模态输入，一次生成带原生立体声的视频。",
+      "content_type": "video",
+      "capability_keys": [
+       "video.generate"
+      ],
+      "capabilities": {
+       "aspectRatios": [
+        "adaptive",
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+       ],
+       "defaultAspectRatio": "16:9",
+       "defaultResolution": "768P",
+       "defaultSeconds": 5,
+       "estimatedDurationSeconds": 500,
+       "promptLengthLimit": 7000,
+       "referenceAudioSingleDurationRange": {
+        "max": 16,
+        "min": 1
+       },
+       "referenceAudioTotalDuration": 16,
+       "referenceAudiosRange": {
+        "max": 3,
+        "min": 1
+       },
+       "referenceImagesRange": {
+        "max": 9,
+        "min": 1
+       },
+       "referenceVideoFollowsInput": false,
+       "referenceVideoSingleDurationRange": {
+        "max": 16,
+        "min": 2
+       },
+       "referenceVideoTotalDuration": 16,
+       "referenceVideosRange": {
+        "max": 3,
+        "min": 1
+       },
+       "resolutions": [
+        "768P",
+        "2K"
+       ],
+       "secondsRange": {
+        "max": 15,
+        "min": 4
+       },
+       "supportsAspectRatioParam": true,
+       "supportsAspectRatioWithFrames": true,
+       "supportsAudioControl": false,
+       "supportsImageUrl": true,
+       "supportsLastImageUrl": true,
+       "supportsReferenceAudios": true,
+       "supportsReferenceImages": true,
+       "supportsReferenceVideos": true,
+       "supportsTextToVideo": true,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model",
+        "tags": [
+         "Multimodal Creation",
+         "Reference Generation",
+         "Great Value"
+        ],
+        "label": "MiniMax H3",
+        "description": "An open-source, omnimodal video generation model that accepts text, image, video, and audio inputs and generates video with native stereo audio in a single pass."
+       },
+       "es-ES": {
+        "icon": "model",
+        "tags": [
+         "Creación Multimodal",
+         "Generación con Referencias",
+         "Gran Valor"
+        ],
+        "label": "MiniMax H3",
+        "description": "Modelo de generación de video omnimodal de código abierto que acepta entradas de texto, imagen, video y audio y genera un video con audio estéreo nativo en una sola pasada."
+       },
+       "ja-JP": {
+        "icon": "model",
+        "tags": [
+         "マルチモーダル作成",
+         "参照生成",
+         "コストパフォーマンス"
+        ],
+        "label": "MiniMax H3",
+        "description": "オープンソースの全モーダル動画生成モデル。テキスト/画像/動画/音声のマルチモーダル入力に対応し、ネイティブステレオ音声付きの動画を一度に生成します。"
+       },
+       "ko-KR": {
+        "icon": "model",
+        "tags": [
+         "멀티모달 창작",
+         "참조 생성",
+         "가성비"
+        ],
+        "label": "MiniMax H3",
+        "description": "오픈소스 올모달 비디오 생성 모델로, 텍스트/이미지/비디오/오디오 멀티모달 입력을 지원하며 네이티브 스테레오 오디오가 포함된 비디오를 한 번에 생성합니다."
+       },
+       "zh-CN": {
+        "icon": "model",
+        "tags": [
+         "多模态创作",
+         "参考生成",
+         "高性价比"
+        ],
+        "label": "MiniMax H3",
+        "description": "开源全模态视频生成模型，支持文/图/视频/音频多模态输入，一次生成带原生立体声的视频。"
+       }
+      },
+      "default": true,
+      "busy": {
+       "level": "idle",
+       "in_flight": 61,
+       "estimated_wait_ms": 160978
+      }
+     },
+     {
+      "model_id": "custom-model-happywan",
+      "label": "HappyWan",
+      "description": "支持文生视频、首帧和首尾帧，以及参考图、参考视频、参考音频。时长 2–45 秒，清晰度 480P / 720P / 1080P。",
+      "content_type": "video",
+      "capability_keys": [
+       "video.generate"
+      ],
+      "capabilities": {
+       "aspectRatios": [
+        "adaptive",
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+       ],
+       "defaultAspectRatio": "adaptive",
+       "defaultResolution": "720P",
+       "defaultSeconds": 5,
+       "estimatedDurationSeconds": 180,
+       "inputFileFormats": {
+        "lastFrameImage": [
+         "jpg",
+         "jpeg",
+         "png",
+         "bmp",
+         "webp",
+         "heic",
+         "heif",
+         "tiff",
+         "tif",
+         "gif"
+        ],
+        "firstFrameImage": [
+         "jpg",
+         "jpeg",
+         "png",
+         "bmp",
+         "webp",
+         "heic",
+         "heif",
+         "tiff",
+         "tif",
+         "gif"
+        ]
+       },
+       "inputImageMaxSizeBytes": 31457280,
+       "promptLengthLimit": 25000,
+       "referenceAudioSingleDurationRange": {
+        "max": 45,
+        "min": 2
+       },
+       "referenceAudioTotalDuration": 45,
+       "referenceAudiosRange": {
+        "max": 10,
+        "min": 1
+       },
+       "referenceImagesRange": {
+        "max": 50,
+        "min": 1
+       },
+       "referenceVideoFollowsInput": false,
+       "referenceVideoSingleDurationRange": {
+        "max": 45,
+        "min": 2
+       },
+       "referenceVideoTotalDuration": 45,
+       "referenceVideosRange": {
+        "max": 10,
+        "min": 1
+       },
+       "resolutions": [
+        "480P",
+        "720P",
+        "1080P"
+       ],
+       "secondsRange": {
+        "max": 45,
+        "min": 2
+       },
+       "supportsAspectRatioParam": true,
+       "supportsAspectRatioWithFrames": true,
+       "supportsAudioControl": true,
+       "supportsImageUrl": true,
+       "supportsLastImageUrl": true,
+       "supportsReferenceAudios": true,
+       "supportsReferenceImages": true,
+       "supportsReferenceVideos": true,
+       "supportsTextToVideo": true,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model",
+        "tags": [
+         "Multimodal Creation",
+         "First & Last Frame",
+         "Audio"
+        ],
+        "badge": "new",
+        "label": "HappyWan",
+        "description": "Text-to-video, first/last frame, and reference image, video, and audio. 2–45 seconds at 480P, 720P, or 1080P."
+       },
+       "es-ES": {
+        "icon": "model",
+        "tags": [
+         "Creación Multimodal",
+         "Primer y último fotograma",
+         "Audio"
+        ],
+        "badge": "new",
+        "label": "HappyWan",
+        "description": "Texto a vídeo, fotogramas inicial y final, y referencia de imagen, vídeo y audio. De 2 a 45 segundos en 480P, 720P o 1080P."
+       },
+       "ja-JP": {
+        "icon": "model",
+        "tags": [
+         "マルチモーダル作成",
+         "開始・終了フレーム",
+         "音声"
+        ],
+        "badge": "new",
+        "label": "HappyWan",
+        "description": "テキストからの動画、開始・終了フレーム、参照画像・動画・音声に対応。2〜45秒、480P / 720P / 1080P。"
+       },
+       "ko-KR": {
+        "icon": "model",
+        "tags": [
+         "멀티모달 창작",
+         "첫·끝 프레임",
+         "오디오"
+        ],
+        "badge": "new",
+        "label": "HappyWan",
+        "description": "텍스트-동영상, 첫·끝 프레임, 참조 이미지·동영상·오디오를 지원합니다. 2–45초, 480P / 720P / 1080P."
+       },
+       "zh-CN": {
+        "icon": "model",
+        "tags": [
+         "多模态创作",
+         "首尾帧",
+         "音频"
+        ],
+        "badge": "new",
+        "label": "HappyWan",
+        "description": "支持文生视频、首帧和首尾帧，以及参考图、参考视频、参考音频。时长 2–45 秒，清晰度 480P / 720P / 1080P。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "idle",
+       "in_flight": 12,
+       "estimated_wait_ms": 1344322
+      }
+     },
+     {
+      "model_id": "custom-model-happywan-prime",
+      "label": "HappyWan Prime",
+      "description": "与 HappyWan 相同，生成更快。支持文生视频、首帧和首尾帧，以及参考图、参考视频、参考音频。",
+      "content_type": "video",
+      "capability_keys": [
+       "video.generate"
+      ],
+      "capabilities": {
+       "aspectRatios": [
+        "adaptive",
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+       ],
+       "defaultAspectRatio": "adaptive",
+       "defaultResolution": "720P",
+       "defaultSeconds": 5,
+       "estimatedDurationSeconds": 120,
+       "inputFileFormats": {
+        "lastFrameImage": [
+         "jpg",
+         "jpeg",
+         "png",
+         "bmp",
+         "webp",
+         "heic",
+         "heif",
+         "tiff",
+         "tif",
+         "gif"
+        ],
+        "firstFrameImage": [
+         "jpg",
+         "jpeg",
+         "png",
+         "bmp",
+         "webp",
+         "heic",
+         "heif",
+         "tiff",
+         "tif",
+         "gif"
+        ]
+       },
+       "inputImageMaxSizeBytes": 31457280,
+       "promptLengthLimit": 25000,
+       "referenceAudioSingleDurationRange": {
+        "max": 45,
+        "min": 2
+       },
+       "referenceAudioTotalDuration": 45,
+       "referenceAudiosRange": {
+        "max": 10,
+        "min": 1
+       },
+       "referenceImagesRange": {
+        "max": 50,
+        "min": 1
+       },
+       "referenceVideoFollowsInput": false,
+       "referenceVideoSingleDurationRange": {
+        "max": 45,
+        "min": 2
+       },
+       "referenceVideoTotalDuration": 45,
+       "referenceVideosRange": {
+        "max": 10,
+        "min": 1
+       },
+       "resolutions": [
+        "480P",
+        "720P",
+        "1080P"
+       ],
+       "secondsRange": {
+        "max": 45,
+        "min": 2
+       },
+       "supportsAspectRatioParam": true,
+       "supportsAspectRatioWithFrames": true,
+       "supportsAudioControl": true,
+       "supportsImageUrl": true,
+       "supportsLastImageUrl": true,
+       "supportsReferenceAudios": true,
+       "supportsReferenceImages": true,
+       "supportsReferenceVideos": true,
+       "supportsTextToVideo": true,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model",
+        "tags": [
+         "Multimodal Creation",
+         "First & Last Frame",
+         "Audio",
+         "Faster"
+        ],
+        "badge": "new",
+        "label": "HappyWan Prime",
+        "description": "Same capabilities as HappyWan, with faster generation. Text-to-video, first/last frame, and reference image, video, and audio."
+       },
+       "es-ES": {
+        "icon": "model",
+        "tags": [
+         "Creación Multimodal",
+         "Primer y último fotograma",
+         "Audio",
+         "Más rápido"
+        ],
+        "badge": "new",
+        "label": "HappyWan Prime",
+        "description": "Mismas capacidades que HappyWan y generación más rápida. Texto a vídeo, fotogramas inicial y final, y referencia de imagen, vídeo y audio."
+       },
+       "ja-JP": {
+        "icon": "model",
+        "tags": [
+         "マルチモーダル作成",
+         "開始・終了フレーム",
+         "音声",
+         "高速"
+        ],
+        "badge": "new",
+        "label": "HappyWan Prime",
+        "description": "HappyWan と同じ能力で、生成がより高速です。テキストからの動画、開始・終了フレーム、参照画像・動画・音声に対応。"
+       },
+       "ko-KR": {
+        "icon": "model",
+        "tags": [
+         "멀티모달 창작",
+         "첫·끝 프레임",
+         "오디오",
+         "더 빠름"
+        ],
+        "badge": "new",
+        "label": "HappyWan Prime",
+        "description": "HappyWan과 같은 능력이며 생성이 더 빠릅니다. 텍스트-동영상, 첫·끝 프레임, 참조 이미지·동영상·오디오를 지원합니다."
+       },
+       "zh-CN": {
+        "icon": "model",
+        "tags": [
+         "多模态创作",
+         "首尾帧",
+         "音频",
+         "更快"
+        ],
+        "badge": "new",
+        "label": "HappyWan Prime",
+        "description": "与 HappyWan 相同，生成更快。支持文生视频、首帧和首尾帧，以及参考图、参考视频、参考音频。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "idle",
+       "in_flight": 9,
+       "estimated_wait_ms": 136675
+      }
+     },
+     {
+      "model_id": "minimax-video-h3-lite",
+      "label": "MiniMax H3 Lite",
+      "description": "MiniMax H3 Lite 视频模型，支持文生、首尾帧及参考图片/视频/音频",
+      "content_type": "video",
+      "capability_keys": [
+       "video.generate"
+      ],
+      "capabilities": {
+       "aspectRatios": [
+        "1:1",
+        "3:4",
+        "9:16",
+        "4:3",
+        "16:9",
+        "21:9"
+       ],
+       "defaultAspectRatio": "16:9",
+       "defaultResolution": "768P",
+       "defaultSeconds": 5,
+       "estimatedDurationSeconds": 300,
+       "promptLengthLimit": 7000,
+       "referenceAudioSingleDurationRange": {
+        "max": 16,
+        "min": 1
+       },
+       "referenceAudioTotalDuration": 16,
+       "referenceAudiosRange": {
+        "max": 3,
+        "min": 1
+       },
+       "referenceImagesRange": {
+        "max": 9,
+        "min": 1
+       },
+       "referenceVideoFollowsInput": false,
+       "referenceVideoSingleDurationRange": {
+        "max": 16,
+        "min": 2
+       },
+       "referenceVideoTotalDuration": 16,
+       "referenceVideosRange": {
+        "max": 3,
+        "min": 1
+       },
+       "resolutions": [
+        "480P",
+        "768P"
+       ],
+       "secondsRange": {
+        "max": 15,
+        "min": 4
+       },
+       "supportsAspectRatioParam": true,
+       "supportsAspectRatioWithFrames": true,
+       "supportsImageUrl": true,
+       "supportsLastImageUrl": true,
+       "supportsReferenceAudios": true,
+       "supportsReferenceImages": true,
+       "supportsReferenceVideos": true,
+       "supportsTextToVideo": true,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model",
+        "tags": [
+         "Great Value",
+         "Multimodal Creation",
+         "Reference Generation"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Lite",
+        "description": "MiniMax H3 Lite video model with text, first/last frame, and reference image/video/audio inputs."
+       },
+       "es-ES": {
+        "icon": "model",
+        "tags": [
+         "Gran valor",
+         "Creación multimodal",
+         "Generación con referencias"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Lite",
+        "description": "Modelo de video MiniMax H3 Lite con texto, primer/último fotograma y referencias de imagen/video/audio."
+       },
+       "ja-JP": {
+        "icon": "model",
+        "tags": [
+         "コスパ良好",
+         "マルチモーダル作成",
+         "参照生成"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Lite",
+        "description": "MiniMax H3 Lite 動画モデル。テキスト、先頭/末尾フレーム、参照画像/動画/音声に対応。"
+       },
+       "ko-KR": {
+        "icon": "model",
+        "tags": [
+         "가성비",
+         "멀티모달 창작",
+         "참조 생성"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Lite",
+        "description": "MiniMax H3 Lite 비디오 모델. 텍스트, 첫/마지막 프레임, 참조 이미지/비디오/오디오 지원."
+       },
+       "zh-CN": {
+        "icon": "model",
+        "tags": [
+         "高性价比",
+         "多模态创作",
+         "参考生成"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Lite",
+        "description": "MiniMax H3 Lite 视频模型，支持文生、首尾帧及参考图片/视频/音频"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "unknown",
+       "in_flight": 0,
+       "estimated_wait_ms": 0
+      }
+     },
+     {
+      "model_id": "minimax-video-h3-highspeed",
+      "label": "MiniMax H3 Highspeed",
+      "description": "MiniMax H3 Highspeed 视频模型，支持文生、首尾帧及参考图片/视频/音频",
+      "content_type": "video",
+      "capability_keys": [
+       "video.generate"
+      ],
+      "capabilities": {
+       "aspectRatios": [
+        "adaptive",
+        "1:1",
+        "3:4",
+        "9:16",
+        "4:3",
+        "16:9",
+        "21:9"
+       ],
+       "defaultAspectRatio": "16:9",
+       "defaultResolution": "768P",
+       "defaultSeconds": 5,
+       "estimatedDurationSeconds": 240,
+       "promptLengthLimit": 7000,
+       "referenceAudioSingleDurationRange": {
+        "max": 16,
+        "min": 1
+       },
+       "referenceAudioTotalDuration": 16,
+       "referenceAudiosRange": {
+        "max": 3,
+        "min": 1
+       },
+       "referenceImagesRange": {
+        "max": 9,
+        "min": 1
+       },
+       "referenceVideoFollowsInput": false,
+       "referenceVideoSingleDurationRange": {
+        "max": 16,
+        "min": 2
+       },
+       "referenceVideoTotalDuration": 16,
+       "referenceVideosRange": {
+        "max": 3,
+        "min": 1
+       },
+       "resolutions": [
+        "480P",
+        "768P"
+       ],
+       "secondsRange": {
+        "max": 15,
+        "min": 4
+       },
+       "supportsAspectRatioParam": true,
+       "supportsAspectRatioWithFrames": true,
+       "supportsImageUrl": true,
+       "supportsLastImageUrl": true,
+       "supportsReferenceAudios": true,
+       "supportsReferenceImages": true,
+       "supportsReferenceVideos": true,
+       "supportsTextToVideo": true,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model",
+        "tags": [
+         "Fast",
+         "Multimodal Creation",
+         "Reference Generation"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Highspeed",
+        "description": "MiniMax H3 Highspeed video model with text, first/last frame, and reference image/video/audio inputs."
+       },
+       "es-ES": {
+        "icon": "model",
+        "tags": [
+         "Rápido",
+         "Creación multimodal",
+         "Generación con referencias"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Highspeed",
+        "description": "Modelo de video MiniMax H3 Highspeed con texto, primer/último fotograma y referencias de imagen/video/audio."
+       },
+       "ja-JP": {
+        "icon": "model",
+        "tags": [
+         "高速",
+         "マルチモーダル作成",
+         "参照生成"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Highspeed",
+        "description": "MiniMax H3 Highspeed 動画モデル。テキスト、先頭/末尾フレーム、参照画像/動画/音声に対応。"
+       },
+       "ko-KR": {
+        "icon": "model",
+        "tags": [
+         "고속",
+         "멀티모달 창작",
+         "참조 생성"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Highspeed",
+        "description": "MiniMax H3 Highspeed 비디오 모델. 텍스트, 첫/마지막 프레임, 참조 이미지/비디오/오디오 지원."
+       },
+       "zh-CN": {
+        "icon": "model",
+        "tags": [
+         "高速",
+         "多模态创作",
+         "参考生成"
+        ],
+        "badge": "new",
+        "label": "MiniMax H3 Highspeed",
+        "description": "MiniMax H3 Highspeed 视频模型，支持文生、首尾帧及参考图片/视频/音频"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "unknown",
+       "in_flight": 0,
+       "estimated_wait_ms": 0
+      }
+     },
+     {
+      "model_id": "kling-video-v4.5-preview",
+      "label": "Kling 4.5 Preview",
+      "description": "支持最长 45 秒直出与复杂提示词精准执行，强化复杂运镜、角色表演及音画表现，适合长叙事、高可控的视频创作。",
+      "content_type": "video",
+      "capability_keys": [
+       "video.generate"
+      ],
+      "capabilities": {
+       "aspectRatios": [
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+       ],
+       "defaultAspectRatio": "16:9",
+       "defaultResolution": "1080P",
+       "defaultSeconds": 10,
+       "inputFileFormats": {
+        "firstFrameImage": [
+         "jpg",
+         "jpeg",
+         "png"
+        ]
+       },
+       "inputImagePreprocess": {
+        "minWidth": 300,
+        "strategy": "reject",
+        "minHeight": 300,
+        "maxSizeBytes": 31457280,
+        "aspectRatioRange": {
+         "max": 2.5,
+         "min": 0.4
+        }
+       },
+       "promptLengthLimit": 22000,
+       "resolutions": [
+        "480P",
+        "1080P"
+       ],
+       "secondsRange": {
+        "max": 45,
+        "min": 3
+       },
+       "supportsAspectRatioParam": true,
+       "supportsAspectRatioWithFrames": false,
+       "supportsAudioControl": false,
+       "supportsImageUrl": true,
+       "supportsLastImageUrl": true,
+       "supportsReferenceAudios": false,
+       "supportsReferenceImages": false,
+       "supportsReferenceVideos": false,
+       "supportsTextToVideo": true,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model-kling",
+        "tags": [
+         "Multimodal Creation",
+         "Text to Video",
+         "Frame Guided"
+        ],
+        "badge": "new",
+        "label": "Kling 4.5 Preview",
+        "description": "Supports direct output up to 45 seconds and precise execution of complex prompts, with enhanced complex camera movement, character performance, and audio-visual quality, suited for long-form narrative and highly controllable video creation."
+       },
+       "es-ES": {
+        "icon": "model-kling",
+        "tags": [
+         "Creación Multimodal",
+         "Texto a vídeo",
+         "Fotogramas guía"
+        ],
+        "badge": "new",
+        "label": "Kling 4.5 Preview",
+        "description": "Admite salida directa de hasta 45 segundos y ejecución precisa de prompts complejos, con mayor calidad en movimientos de cámara complejos, actuación de personajes y audio-visual, ideal para narrativas largas y creación de video altamente controlable."
+       },
+       "ja-JP": {
+        "icon": "model-kling",
+        "tags": [
+         "マルチモーダル作成",
+         "テキスト動画",
+         "フレーム指定"
+        ],
+        "badge": "new",
+        "label": "Kling 4.5 Preview",
+        "description": "最大45秒の直接出力と複雑なプロンプトの精密な実行に対応し、複雑なカメラワーク、キャラクター演技、音画表現を強化。長尺な物語や高い制御性が求められる動画制作に適しています。"
+       },
+       "ko-KR": {
+        "icon": "model-kling",
+        "tags": [
+         "멀티모달 창작",
+         "텍스트-영상",
+         "프레임 지정"
+        ],
+        "badge": "new",
+        "label": "Kling 4.5 Preview",
+        "description": "최대 45초 직접 출력과 복잡한 프롬프트의 정밀한 실행을 지원하며 복잡한 카메라 무빙, 캐릭터 연기, 영상·음향 표현을 강화하여 장편 서사와 높은 제어성이 필요한 동영상 제작에 적합합니다."
+       },
+       "zh-CN": {
+        "icon": "model-kling",
+        "tags": [
+         "多模态创作",
+         "文生视频",
+         "首尾帧"
+        ],
+        "badge": "new",
+        "label": "Kling 4.5 Preview",
+        "description": "支持最长 45 秒直出与复杂提示词精准执行，强化复杂运镜、角色表演及音画表现，适合长叙事、高可控的视频创作。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "idle",
+       "in_flight": 14,
+       "estimated_wait_ms": 1747359
+      }
+     },
+     {
+      "model_id": "kling-video-v4",
+      "label": "Kling 4.0",
+      "description": "新一代原生多模态视频创作模型，兼具稳定的复杂动态、强参考一致性与精准可控的连贯叙事，支持最长 30 秒生成及最高 4K HDR 输出，适合专业级高质量成片。",
+      "content_type": "video",
+      "capability_keys": [
+       "video.generate"
+      ],
+      "capabilities": {
+       "aspectRatios": [
+        "21:9",
+        "16:9",
+        "9:16",
+        "1:1",
+        "adaptive"
+       ],
+       "constraints": [
+        {
+         "id": "kling-v4-t2v-no-adaptive",
+         "then": {
+          "aspectRatio": [
+           "21:9",
+           "16:9",
+           "9:16",
+           "1:1"
+          ]
+         },
+         "when": {
+          "taskType": "text_to_video"
+         },
+         "message": "Kling 4.0 text-to-video does not support the adaptive aspect ratio. Use 21:9 / 16:9 / 9:16 / 1:1 instead."
+        }
+       ],
+       "defaultAspectRatio": "16:9",
+       "defaultResolution": "720P",
+       "defaultSeconds": 5,
+       "estimatedDurationSeconds": 360,
+       "inputFileFormats": {
+        "referenceImage": [
+         "jpg",
+         "jpeg",
+         "png"
+        ],
+        "firstFrameImage": [
+         "jpg",
+         "jpeg",
+         "png"
+        ]
+       },
+       "inputImagePreprocess": {
+        "minWidth": 300,
+        "strategy": "reject",
+        "minHeight": 300,
+        "maxSizeBytes": 31457280,
+        "aspectRatioRange": {
+         "max": 2.5,
+         "min": 0.4
+        }
+       },
+       "referenceImagePreprocess": {
+        "minWidth": 300,
+        "strategy": "reject",
+        "minHeight": 300,
+        "maxSizeBytes": 31457280,
+        "aspectRatioRange": {
+         "max": 2.5,
+         "min": 0.4
+        }
+       },
+       "referenceImagesRange": {
+        "max": 10,
+        "min": 1
+       },
+       "referenceVideoFollowsInput": false,
+       "referenceVideoPreprocess": {
+        "fpsRange": {
+         "max": 60,
+         "min": 24
+        },
+        "maxWidth": 4553,
+        "minWidth": 700,
+        "strategy": "reject",
+        "maxHeight": 4553,
+        "minHeight": 700,
+        "maxSizeBytes": 314572800,
+        "aspectRatioRange": {
+         "max": 2.5,
+         "min": 0.4
+        }
+       },
+       "referenceVideoSingleDurationRange": {
+        "max": 31,
+        "min": 3
+       },
+       "referenceVideoTotalDuration": 31,
+       "referenceVideosRange": {
+        "max": 5,
+        "min": 1
+       },
+       "resolutions": [
+        "720P",
+        "1080P"
+       ],
+       "secondsRange": {
+        "max": 30,
+        "min": 3
+       },
+       "supportsAspectRatioParam": true,
+       "supportsAspectRatioWithFrames": false,
+       "supportsAudioControl": false,
+       "supportsImageUrl": true,
+       "supportsLastImageUrl": true,
+       "supportsReferenceAudios": false,
+       "supportsReferenceImages": true,
+       "supportsReferenceVideos": true,
+       "supportsTextToVideo": true,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model-kling",
+        "tags": [
+         "Highest Quality",
+         "Long Video",
+         "Omni Reference",
+         "Multi-Keyframe"
+        ],
+        "label": "Kling 4.0",
+        "description": "A new-generation native multimodal video creation model with stable complex motion, strong reference consistency, and precise, controllable coherent storytelling. Supports generation up to 30 seconds and output up to 4K HDR, suited for professional-grade high-quality production."
+       },
+       "es-ES": {
+        "icon": "model-kling",
+        "tags": [
+         "Máxima calidad",
+         "Video largo",
+         "Referencia omni",
+         "Multi-fotograma"
+        ],
+        "label": "Kling 4.0",
+        "description": "Un nuevo modelo de creación de video multimodal nativo con movimiento complejo estable, gran consistencia de referencia y narración coherente precisa y controlable. Admite generación de hasta 30 segundos y salida de hasta 4K HDR, ideal para producciones profesionales de alta calidad."
+       },
+       "ja-JP": {
+        "icon": "model-kling",
+        "tags": [
+         "最高品質",
+         "長尺動画",
+         "オムニ参照",
+         "複数キーフレーム"
+        ],
+        "label": "Kling 4.0",
+        "description": "安定した複雑な動き、高い参照一貫性、そして精密に制御できる一貫した物語表現を備えた、新世代ネイティブマルチモーダル動画生成モデル。最大30秒の生成と最大4K HDR出力に対応し、プロフェッショナルな高品質な映像制作に適しています。"
+       },
+       "ko-KR": {
+        "icon": "model-kling",
+        "tags": [
+         "최고 품질",
+         "장편 영상",
+         "옴니 참조",
+         "다중 키프레임"
+        ],
+        "label": "Kling 4.0",
+        "description": "안정적인 복잡한 동작, 강한 참조 일관성, 정밀하게 제어 가능한 일관된 서사 표현을 갖춘 차세대 네이티브 멀티모달 동영상 제작 모델입니다. 최대 30초 생성과 최대 4K HDR 출력을 지원하며, 전문가급 고품질 결과물 제작에 적합합니다."
+       },
+       "zh-CN": {
+        "icon": "model-kling",
+        "tags": [
+         "最高质量",
+         "长视频",
+         "全能参考",
+         "多关键帧"
+        ],
+        "label": "Kling 4.0",
+        "description": "新一代原生多模态视频创作模型，兼具稳定的复杂动态、强参考一致性与精准可控的连贯叙事，支持最长 30 秒生成及最高 4K HDR 输出，适合专业级高质量成片。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "idle",
+       "in_flight": 21,
+       "estimated_wait_ms": 925297
+      }
+     },
+     {
+      "model_id": "kling-video-v4-flash",
+      "label": "Kling 4.0 Flash",
+      "description": "轻量化平价版本，支持 3–20 秒、720p 视频生成，以更低成本满足日常内容生产、高频素材跑量与快速创意验证。",
+      "content_type": "video",
+      "capability_keys": [
+       "video.generate"
+      ],
+      "capabilities": {
+       "aspectRatios": [
+        "adaptive",
+        "1:1",
+        "9:16",
+        "16:9",
+        "21:9"
+       ],
+       "constraints": [
+        {
+         "id": "kling-v4-flash-t2v-no-adaptive",
+         "then": {
+          "aspectRatio": [
+           "21:9",
+           "16:9",
+           "9:16",
+           "1:1"
+          ]
+         },
+         "when": {
+          "taskType": "text_to_video"
+         },
+         "message": "Kling 4.0 Flash text-to-video does not support the adaptive aspect ratio."
+        }
+       ],
+       "defaultAspectRatio": "16:9",
+       "defaultResolution": "720P",
+       "defaultSeconds": 5,
+       "estimatedDurationSeconds": 240,
+       "inputFileFormats": {
+        "referenceImage": [
+         "jpg",
+         "jpeg",
+         "png"
+        ],
+        "firstFrameImage": [
+         "jpg",
+         "jpeg",
+         "png"
+        ]
+       },
+       "inputImagePreprocess": {
+        "minWidth": 300,
+        "strategy": "reject",
+        "minHeight": 300,
+        "maxSizeBytes": 31457280,
+        "aspectRatioRange": {
+         "max": 2.5,
+         "min": 0.4
+        }
+       },
+       "referenceImagePreprocess": {
+        "minWidth": 300,
+        "strategy": "reject",
+        "minHeight": 300,
+        "maxSizeBytes": 31457280,
+        "aspectRatioRange": {
+         "max": 2.5,
+         "min": 0.4
+        }
+       },
+       "referenceImagesRange": {
+        "max": 10,
+        "min": 1
+       },
+       "referenceVideoFollowsInput": false,
+       "referenceVideoPreprocess": {
+        "fpsRange": {
+         "max": 60,
+         "min": 24
+        },
+        "maxWidth": 4553,
+        "minWidth": 700,
+        "strategy": "reject",
+        "maxHeight": 4553,
+        "minHeight": 700,
+        "maxSizeBytes": 314572800,
+        "aspectRatioRange": {
+         "max": 2.5,
+         "min": 0.4
+        }
+       },
+       "referenceVideoSingleDurationRange": {
+        "max": 20,
+        "min": 3
+       },
+       "referenceVideoTotalDuration": 20,
+       "referenceVideosRange": {
+        "max": 1,
+        "min": 1
+       },
+       "resolutions": [
+        "720P"
+       ],
+       "secondsRange": {
+        "max": 20,
+        "min": 3
+       },
+       "supportsAspectRatioParam": true,
+       "supportsAspectRatioWithFrames": false,
+       "supportsImageUrl": true,
+       "supportsLastImageUrl": false,
+       "supportsReferenceAudios": false,
+       "supportsReferenceImages": true,
+       "supportsReferenceVideos": true,
+       "supportsTextToVideo": true,
+       "supportsWatermark": false
+      },
+      "locales": {
+       "en-US": {
+        "icon": "model-kling",
+        "tags": [
+         "Fast",
+         "First-Frame Video",
+         "Multimodal Creation"
+        ],
+        "badge": "new",
+        "label": "Kling 4.0 Flash",
+        "description": "A lightweight, affordable version supporting 3–20 second, 720p video generation, meeting daily content production, high-frequency material testing, and rapid creative validation at lower cost."
+       },
+       "es-ES": {
+        "icon": "model-kling",
+        "tags": [
+         "Rápido",
+         "Video desde primer fotograma",
+         "Creación multimodal"
+        ],
+        "badge": "new",
+        "label": "Kling 4.0 Flash",
+        "description": "Versión ligera y económica que admite generación de video de 3–20 segundos en 720p, cubriendo producción de contenido diaria, pruebas de materiales de alta frecuencia y validación creativa rápida a menor costo."
+       },
+       "ja-JP": {
+        "icon": "model-kling",
+        "tags": [
+         "高速",
+         "先頭フレーム動画",
+         "マルチモーダル作成"
+        ],
+        "badge": "new",
+        "label": "Kling 4.0 Flash",
+        "description": "軽量で手頃なバージョン。3～20秒・720pの動画生成に対応し、日常的なコンテンツ制作や高頻度な素材テスト、迅速なクリエイティブ検証を低コストで実現します。"
+       },
+       "ko-KR": {
+        "icon": "model-kling",
+        "tags": [
+         "고속",
+         "첫 프레임 비디오",
+         "멀티모달 창작"
+        ],
+        "badge": "new",
+        "label": "Kling 4.0 Flash",
+        "description": "경량화된 합리적 가격 모델로 3~20초, 720p 동영상 생성을 지원하며, 일상 콘텐츠 제작, 고빈도 소재 테스트, 빠른 크리에이티브 검증을 더 낮은 비용으로 충족합니다."
+       },
+       "zh-CN": {
+        "icon": "model-kling",
+        "tags": [
+         "高速",
+         "首帧生视频",
+         "多模态创作"
+        ],
+        "badge": "new",
+        "label": "Kling 4.0 Flash",
+        "description": "轻量化平价版本，支持 3–20 秒、720p 视频生成，以更低成本满足日常内容生产、高频素材跑量与快速创意验证。"
+       }
+      },
+      "default": false,
+      "busy": {
+       "level": "idle",
+       "in_flight": 9,
+       "estimated_wait_ms": 1343345
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

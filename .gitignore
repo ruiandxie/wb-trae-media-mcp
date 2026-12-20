@@ -1,0 +1,33 @@
+# Local reverse-engineering artifacts & vendor extracts (never commit)
+_extracted/
+_rea/
+output/
+generated-media/
+
+# Dependencies & runtime
+node_modules/
+*.log
+npm-debug.log*
+
+# Secrets, auth state, and local DBs
+.env
+.env.*
+*.info
+*.pem
+*.key
+*.p12
+*.pfx
+storage.json
+*.vscdb
+*.sqlite
+*.db
+auth/
+credentials*.json
+cookies*.json
+
+# Backups / temp / OS
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
